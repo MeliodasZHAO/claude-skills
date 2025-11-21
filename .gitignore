@@ -1,0 +1,25 @@
+# 排除指定目录
+remembering-anything/
+claude-memory/
+
+# 排除环境文件
+.venv/
+.idea/
+.claude/
+
+# 排除系统文件
+*.stackdump
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

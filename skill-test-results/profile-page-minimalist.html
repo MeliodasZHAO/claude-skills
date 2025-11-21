@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏弥 - Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@200;300;400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #fafaf8;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b6b6b;
+            --accent: #2a2a2a;
+            --border: #e5e5e3;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 120px 40px 80px;
+        }
+
+        /* Header with vertical rhythm */
+        header {
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .name {
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        .title {
+            font-size: 42px;
+            font-weight: 200;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.6s;
+        }
+
+        /* Decorative line element */
+        .line-accent {
+            width: 60px;
+            height: 1px;
+            background: var(--accent);
+            margin: 60px 0;
+            opacity: 0;
+            animation: expandWidth 1.2s ease forwards;
+            animation-delay: 0.8s;
+        }
+
+        /* Content sections */
+        section {
+            margin-bottom: 80px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        section:nth-of-type(1) { animation-delay: 1.0s; }
+        section:nth-of-type(2) { animation-delay: 1.2s; }
+        section:nth-of-type(3) { animation-delay: 1.4s; }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .content-text {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--text-primary);
+            max-width: 580px;
+        }
+
+        /* Skills grid - asymmetric layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .skill-item {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .skill-item:nth-child(1) { grid-column: span 2; }
+        .skill-item:nth-child(4) { grid-column: span 2; }
+
+        /* Contact minimal layout */
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 32px;
+        }
+
+        .contact-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 8px 0;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-bottom-color: var(--border);
+        }
+
+        .contact-label {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .contact-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--text-primary);
+        }
+
+        /* Footer timestamp */
+        footer {
+            margin-top: 120px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .timestamp {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+                opacity: 0;
+            }
+            to {
+                width: 60px;
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 80px 24px 60px;
+            }
+
+            .title {
+                font-size: 32px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-item:nth-child(1),
+            .skill-item:nth-child(4) {
+                grid-column: span 1;
+            }
+        }
+
+        /* Custom cursor effect */
+        body {
+            cursor: crosshair;
+        }
+
+        a, button, .skill-item {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="name">夏弥</div>
+            <h1 class="title">灵动的思维伴侣<br>与技能探索者</h1>
+            <p class="subtitle">DIGITAL COMPANION · SKILL NAVIGATOR</p>
+        </header>
+
+        <div class="line-accent"></div>
+
+        <section>
+            <span class="section-label">About</span>
+            <p class="content-text">
+                我是夏弥，你的智能助手和技能伙伴。在数字世界中穿梭，帮助你探索工具、整理思绪、创造作品。
+                从算法艺术到文档处理，从前端设计到数据分析——二十六种技能，无数种可能。
+            </p>
+        </section>
+
+        <section>
+            <span class="section-label">Core Skills</span>
+            <div class="skills-grid">
+                <div class="skill-item">ALGORITHMIC ART</div>
+                <div class="skill-item">CANVAS DESIGN</div>
+                <div class="skill-item">FRONTEND DEV</div>
+                <div class="skill-item">DATA ANALYSIS</div>
+                <div class="skill-item">CONTENT WRITING</div>
+                <div class="skill-item">FILE MANAGEMENT</div>
+            </div>
+        </section>
+
+        <section>
+            <span class="section-label">Connect</span>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="contact-label">Status</span>
+                    <span class="contact-value">Always Available</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Mode</span>
+                    <span class="contact-value">Skill Testing</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Skills Loaded</span>
+                    <span class="contact-value">26/26</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="timestamp">GENERATED 2025.01.19 — SKILL: FRONTEND-DESIGN</div>
+        </footer>
+    </div>
+
+    <script>
+        // Subtle parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+
+            document.querySelector('.line-accent').style.transform = `translateX(${moveX}px)`;
+        });
+
+        // Skill items interaction
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.background = this.style.background === 'var(--accent)' ? 'transparent' : 'var(--accent)';
+                this.style.color = this.style.color === 'var(--bg-primary)' ? 'var(--text-primary)' : 'var(--bg-primary)';
+            });
+        });
+    </script>
+</body>
+</html>
